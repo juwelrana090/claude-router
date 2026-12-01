@@ -251,7 +251,10 @@
       "Bash(node /c/tmp/ds-pow-probe.mjs)",
       "Bash(node /c/tmp/ds-smoke.mjs)",
       "Bash(node /c/tmp/ds-parse-test.mjs)",
-      "Bash(node c:/tmp/ds-smoke.mjs)"
+      "Bash(node c:/tmp/ds-smoke.mjs)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --max-time 3 http://127.0.0.1:21450/admin/status)",
+      "Bash(netstat -ano)",
+      "Bash(tasklist)"
     ],
     "deny": [
       "Write(~/**)",
