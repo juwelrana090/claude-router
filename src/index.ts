@@ -4,7 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { once } from "node:events";
 
-import { Config, ModelCfg, PORT, ProviderCfg, ROOT, ROUTER_KEY, getCfg } from "./config";
+import { Config, ModelCfg, PORT, ProviderCfg, ROOT, ROUTER_KEY, ensureRoutesFile, getCfg } from "./config";
 import { handleAdmin, hostAllowed, originAllowed } from "./admin";
 import { promptAnatomy } from "./anatomy";
 import { applyGuard, estimateTokens, pruneGuardMemory } from "./contextGuard";
@@ -25,6 +25,8 @@ if (!ROUTER_KEY) {
   console.error("ROUTER_KEY is missing in .env - refusing to start without auth.");
   process.exit(1);
 }
+
+ensureRoutesFile();
 
 // ---------- state ----------
 interface UsageTotals { in: number; out: number; cacheRead: number; cacheWrite: number }

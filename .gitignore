@@ -82,5 +82,10 @@ yarn.lock
 # admin UI
 backups/
 
+# Live router config (seeded from routes.example.json on first run) - never tracked,
+# so git pulls/updates cannot reset UI-configured providers and models.
+/routes.json
+/routes.json.bak
+
 # SQLite database (users, sessions, request history)
 data/

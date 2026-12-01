@@ -94,6 +94,22 @@ export const ROUTES_FILE = path.join(ROOT, process.env.ROUTES_FILE ?? "routes.js
 export const ENV_FILE = path.join(ROOT, ".env");
 export const BACKUP_DIR = path.join(ROOT, "backups");
 
+/**
+ * First run: seed the live routes.json from the committed routes.example.json.
+ * routes.json itself is untracked (see .gitignore), so git pulls/updates can never
+ * reset the providers and models configured through the UI.
+ */
+export function ensureRoutesFile(): void {
+  if (fs.existsSync(ROUTES_FILE)) return;
+  try {
+    fs.copyFileSync(path.join(ROOT, "routes.example.json"), ROUTES_FILE);
+    console.log("[ROUTER] routes.json created from routes.example.json");
+  } catch {
+    atomicWrite(ROUTES_FILE, JSON.stringify({ providers: {}, models: {} }, null, 2) + "\n");
+    console.log("[ROUTER] routes.json was missing -> created an empty one");
+  }
+}
+
 let cfg: Config | undefined;
 let cfgMtime = 0;
 let cfgVersion = "";
